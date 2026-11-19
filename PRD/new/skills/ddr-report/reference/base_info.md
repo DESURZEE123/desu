@@ -16,24 +16,36 @@
 | `$.isShutdownRectified1Y`         | 工商信息-近一年被责令停业整改                                     |
 | `$.isMissingKeyLicense`           | 工商信息-未取得印刷许可、环评、排污许可等资质                     |
 | `$.vuzRegInfoDesc`                | 工商信息说明（长文本）                                            |
+| `$.companyIntro`                  | 企业介绍（长文本）                                                |
+| `$.projectDesc`                   | 项目介绍（长文本）                                                |
+| `$.negativeInfoAndDesc`           | 负面信息和说明（长文本）                                          |
 | `$.siteSituationList`             | 考察访谈人员列表                                                  |
 | `$.companyBaseInfo`               | 项目基本情况                                                      |
 
 
 
 # 输出规则
-输出 6 个 block
+只能输出 10 个 block，按以下顺序
 
-| 顺序 | blockKey                   | label                | displayType  |
-|------|----------------------------|----------------------|--------------|
-| 1    | `projectSourceList`        | `业务来源信息`       | `table`      |
-| 2    | `environmentAndSocialRisk` | `环境与社会风险评估` | `table`      |
-| 3    | `industrialCommercialInfo` | `工商信息`           | `table`      |
-| 4    | `vuzRegInfoDesc`           | `工商信息说明`       | `longText`   |
-| 5    | `siteSituationList`        | `考察访谈人员`       | `table`      |
-| 6    | `companyBaseInfo`          | `项目基本情况`       | `longText`   |
+| 顺序 | blockKey                        | label                                  | displayType       |
+|------|---------------------------------|----------------------------------------|-------------------|
+| 1    | `baseInfo`                      | （不传 label）       | `group`（首屏字段） |
+| 2    | `projectSourceList`             | `业务来源信息`                         | `table`（圆点小标题保留） |
+| 3    | `environmentAndSocialRisk`      | `环境与社会风险评估`                   | `table`（圆点小标题保留） |
+| 4    | `industrialCommercialInfo`      | `工商信息`                             | `table`（圆点小标题保留） |
+| 5    | `industrialCommercialInfoDesc`  | `工商信息说明`                         | `longText`（圆点小标题保留；恒输出，空填 `—`） |
+| 6    | `companyIntro`                  | `企业介绍`                             | `longText`（恒输出；空填 `—`） |
+| 7    | `projectDesc`                   | `项目介绍`                             | `longText`（恒输出；空填 `—`） |
+| 8    | `negativeInfoAndDesc`           | `负面信息和说明`                       | `longText`（恒输出；空填 `—`） |
+| 9   | `siteSituationList`             | `考察访谈人员`                         | `table`（圆点小标题保留） |
+| 10   | `companyBaseInfo`               | `项目基本情况`                         | `longText`（恒输出；空填 `—`） |
 
-> 说明：`vuzRegInfoDesc` 为空（`null`/`""`）时整块**不输出**；其余 block 空数据按 emptyText 占位输出。
+> 说明：
+> - **`sectionHeading`** 用于大区标题（蓝色横幅样式），独占一行，下方紧跟同区块内容；本模块仅 1 个大区标题「项目基本信息」，覆盖首屏字段 grid 与业务来源信息表格两个子区域。
+> - **`baseInfo` group** 不传 label——其标题由上一项 `baseInfoTitle` 承担，避免重复。
+> - **`industrialCommercialInfo` / `industrialCommercialInfoDesc`** 为两个独立 block，分别承担工商信息指标表格与说明文字；说明部分**恒输出**——`vuzRegInfoDesc` 为空（`null`/`""`）时填 `—`。
+> - **`companyIntro` / `projectDesc` / `negativeInfoAndDesc` / `companyBaseInfo`** 为长文本 block，**恒输出**——空值时标题保留、内容填 `—`。
+> - **table block** 空数据按 emptyText 占位输出。
 
 每个block输出要求如下
 ```json
@@ -173,6 +185,7 @@
 - displayType：group
 - columns：4
 - 来自：$
+- label：**不传**
 
 | 顺序  | label                    | 接口字段                | displayType  | 格式化                                                                      |
 |:-----:|--------------------------|-------------------------|--------------|-----------------------------------------------------------------------------|
@@ -336,20 +349,68 @@
 ### 7.5 工商信息说明
 - displayType：longText
 - 来自：vuzRegInfoDesc
-- 空值规则：`null` / `""` 时**整块不输出**（不占位、不渲染标题）
+- 空值规则：**恒输出**——`null` / `""` 时标题保留，内容填 `—`
 
 **JSON 示例：**
 
 ```json
 {
-  "blockKey": "vuzRegInfoDesc",
+  "blockKey": "industrialCommercialInfoDesc",
   "label": "工商信息说明",
   "displayType": "longText",
-  "value": "经核查，承租人近三年内无欠税记录，未被责令停业整改，已取得印刷经营许可证、环评批复及排污许可证，相关资质均在有效期内……"
+  "value": "经核查，承租人存在欠税记录，且未取得印刷经营许可证，详见工商信息说明。"
 }
 ```
 
-### 7.6 考察访谈人员
+### 7.6 企业介绍
+- displayType：longText
+- 来自：companyIntro
+- 空值规则：**恒输出**——`null` / `""` 时标题保留，内容填 `—`
+
+**JSON 示例：**
+
+```json
+{
+  "blockKey": "companyIntro",
+  "label": "企业介绍",
+  "displayType": "longText",
+  "value": "上海九头鸟印刷有限公司成立于 20XX 年，主要从事包装装潢印刷品印刷……"
+}
+```
+
+### 7.7 项目介绍
+- displayType：longText
+- 来自：projectDesc
+- 空值规则：**恒输出**——`null` / `""` 时标题保留，内容填 `—`
+
+**JSON 示例：**
+
+```json
+{
+  "blockKey": "projectDesc",
+  "label": "项目介绍",
+  "displayType": "longText",
+  "value": "本项目为售后回租业务，承租人以自有印刷设备作为租赁物……"
+}
+```
+
+### 7.8 负面信息和说明
+- displayType：longText
+- 来自：negativeInfoAndDesc
+- 空值规则：**恒输出**——`null` / `""` 时标题保留，内容填 `—`
+
+**JSON 示例：**
+
+```json
+{
+  "blockKey": "negativeInfoAndDesc",
+  "label": "负面信息和说明",
+  "displayType": "longText",
+  "value": "经公开渠道核查，承租人及法定代表人近三年内无重大诉讼、失信被执行等负面信息……"
+}
+```
+
+### 7.9 考察访谈人员
 - displayType：table
 - 来自：siteSituationList
 - showIndex：`true`  
@@ -361,9 +422,10 @@
 | 尽调日期  | `signDate`   | 原样                                           |
 | 地点      | `address`    | 原样                                           |
 
-### 7.7 项目基本情况
+### 7.9 项目基本情况
 - displayType：longText
 - 来自：companyBaseInfo
+- 空值规则：**恒输出**——`null` / `""` 时标题保留，内容填 `—`
 
 
 ## 八、空值与格式化规则
