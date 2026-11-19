@@ -11,20 +11,30 @@
 | `$.oldContInfoList[].oldContName` | 老合同名称（展示用）,仅 `projectType = 印续租` 时输出         |
 | `$.oldContInfoList[].oldContId`   | 老合同主键（仅匹配，**不输出**）                                  |
 | `$.settleBeLeaseContList`         | 起租前结清合同                                                    |
+| `$.projectSourceList[]`           | 业务来源信息列表                                                  |
 | `$.environmentAndSocialRisk`      | 环境与社会风险评估                                                |
-| `$.siteSituationList`             | 现场尽调情况列表                                                  |
+| `$.isTaxOverdue`                  | 工商信息-是否存在欠税                                             |
+| `$.isShutdownRectified1Y`         | 工商信息-近一年被责令停业整改                                     |
+| `$.isMissingKeyLicense`           | 工商信息-未取得印刷许可、环评、排污许可等资质                     |
+| `$.vuzRegInfoDesc`                | 工商信息说明（长文本）                                            |
+| `$.siteSituationList`             | 考察访谈人员列表                                                  |
 | `$.companyBaseInfo`               | 项目基本情况                                                      |
 
 
 
 # 输出规则
-只能输出3个block
+输出 6 个 block
 
 | 顺序 | blockKey                   | label                | displayType  |
 |------|----------------------------|----------------------|--------------|
-| 1    | `environmentAndSocialRisk` | `环境与社会风险评估` | `table`      |
-| 2    | `siteSituationList`        | `现场尽调情况`       | `table`      |
-| 3    | `companyBaseInfo`          | `项目基本情况`       | `longText`   |
+| 1    | `projectSourceList`        | `业务来源信息`       | `table`      |
+| 2    | `environmentAndSocialRisk` | `环境与社会风险评估` | `table`      |
+| 3    | `industrialCommercialInfo` | `工商信息`           | `table`      |
+| 4    | `vuzRegInfoDesc`           | `工商信息说明`       | `longText`   |
+| 5    | `siteSituationList`        | `考察访谈人员`       | `table`      |
+| 6    | `companyBaseInfo`          | `项目基本情况`       | `longText`   |
+
+> 说明：`vuzRegInfoDesc` 为空（`null`/`""`）时整块**不输出**；其余 block 空数据按 emptyText 占位输出。
 
 每个block输出要求如下
 ```json
@@ -57,7 +67,7 @@
 ```json
 {
     "blockKey": "siteSituationList",
-    "label": "现场尽调情况",
+    "label": "考察访谈人员",
     "displayType": "table",
     "value": {
         "showIndex": true,
@@ -153,7 +163,9 @@
 - `合同收益IRR(银票)`：实施方案存在银票投放且 `referenceYield.contIrrBanknote` 有值时，在参考收益率相关字段中展示（若入参携带）
 - `SOFR类型` / `margin`：业务部门 = 航运金融事业部时展示（若入参携带）
 
-**不输出：** 报价信息、参考收益率（通用大单专属）、项目备案情况、现场考察情况（`siteSituation`）、手续情况、尽调情况说明、业务信息来源列表、`oldContId`
+**不输出：** 报价信息、参考收益率（通用大单专属）、项目备案情况、现场考察情况（`siteSituation`）、手续情况、尽调情况说明、`oldContId`
+
+> 注：首屏「业务信息来源」（`projectSource`）为单值字段，仍按 §7.1 表格第 4 行规则输出；新增的「业务来源信息」表（`projectSourceList`）为独立 block，不受影响。
 
 
 ## 七、字段映射与 displayType 规则
@@ -203,7 +215,63 @@
 }
 ```
 
-### 7.2 环境与社会风险评估
+### 7.2 业务来源信息
+- displayType：table
+- 来自：projectSourceList
+- showIndex：`true`
+- emptyText：`暂无业务来源信息`
+
+| 列 label                     | key                    | 格式化 |
+|------------------------------|------------------------|--------|
+| 信息来源主体(企业/机构名称) | `infoSourceEntity`     | 原样   |
+| 具体介绍人姓名               | `introducerName`       | 原样   |
+| 介绍人职务                   | `introducerPosition`   | 原样   |
+| 信息来源联系方式             | `infoSourceContactMode`| 原样   |
+| 推荐时间                     | `recommendTime`        | 原样   |
+| 登记时间                     | `rgstnTime`            | 原样   |
+| 是否准入                     | `admittanceFlag`       | 原样   |
+| 是否签署合作协议             | `sgntrCprtnAgmtFlag`   | 原样   |
+| 项目来源与项目关系           | `projectSourceRltshp`  | 原样   |
+
+**JSON 示例：**
+
+```json
+{
+  "blockKey": "projectSourceList",
+  "label": "业务来源信息",
+  "displayType": "table",
+  "value": {
+    "showIndex": true,
+    "columns": [
+      { "key": "infoSourceEntity", "label": "信息来源主体(企业/机构名称)" },
+      { "key": "introducerName", "label": "具体介绍人姓名" },
+      { "key": "introducerPosition", "label": "介绍人职务" },
+      { "key": "infoSourceContactMode", "label": "信息来源联系方式" },
+      { "key": "recommendTime", "label": "推荐时间" },
+      { "key": "rgstnTime", "label": "登记时间" },
+      { "key": "admittanceFlag", "label": "是否准入" },
+      { "key": "sgntrCprtnAgmtFlag", "label": "是否签署合作协议" },
+      { "key": "projectSourceRltshp", "label": "项目来源与项目关系" }
+    ],
+    "rows": [
+      {
+        "infoSourceEntity": "某某银行某支行",
+        "introducerName": "张三",
+        "introducerPosition": "客户经理",
+        "infoSourceContactMode": "138****0000",
+        "recommendTime": "2026-01-15",
+        "rgstnTime": "2026-01-16",
+        "admittanceFlag": "是",
+        "sgntrCprtnAgmtFlag": "是",
+        "projectSourceRltshp": "银行推荐"
+      }
+    ],
+    "emptyText": "暂无业务来源信息"
+  }
+}
+```
+
+### 7.3 环境与社会风险评估
 - displayType：table
 - 来自：environmentAndSocialRisk
 - showIndex：`false`  
@@ -225,7 +293,65 @@
 | 5 | 租赁物是否存在环境和社会风险隐患（易燃易爆物、危险化学品、有毒有害物等） | `hiddenRiskResult` |
 | 6 | 评估结论（高、中、低） | `assessResult` |
 
-### 7.3 现场尽调情况
+### 7.4 工商信息
+- displayType：table
+- 来自：$（顶层三个开关字段）
+- showIndex：`false`
+- emptyText：`暂无工商信息`
+
+| 列 label | key         | 说明                       |
+|----------|-------------|----------------------------|
+| 指标     | `indicator` | 固定中文文案（见下行序表） |
+| 结果     | `result`    | 取对应接口字段原值         |
+
+**行序与字段映射：**
+
+| 顺序 | 指标（`indicator`） | 接口字段 → `result` |
+| :--: | ------------------- | ------------------- |
+| 1 | 是否存在欠税 | `isTaxOverdue` |
+| 2 | 近一年被责令停业整改 | `isShutdownRectified1Y` |
+| 3 | 未取得印刷许可、环评、排污许可等资质（如适企业需要） | `isMissingKeyLicense` |
+
+**JSON 示例：**
+
+```json
+{
+  "blockKey": "industrialCommercialInfo",
+  "label": "工商信息",
+  "displayType": "table",
+  "value": {
+    "showIndex": false,
+    "columns": [
+      { "key": "indicator", "label": "指标" },
+      { "key": "result", "label": "结果" }
+    ],
+    "rows": [
+      { "indicator": "是否存在欠税", "result": "否" },
+      { "indicator": "近一年被责令停业整改", "result": "否" },
+      { "indicator": "未取得印刷许可、环评、排污许可等资质（如适企业需要）", "result": "否" }
+    ],
+    "emptyText": "暂无工商信息"
+  }
+}
+```
+
+### 7.5 工商信息说明
+- displayType：longText
+- 来自：vuzRegInfoDesc
+- 空值规则：`null` / `""` 时**整块不输出**（不占位、不渲染标题）
+
+**JSON 示例：**
+
+```json
+{
+  "blockKey": "vuzRegInfoDesc",
+  "label": "工商信息说明",
+  "displayType": "longText",
+  "value": "经核查，承租人近三年内无欠税记录，未被责令停业整改，已取得印刷经营许可证、环评批复及排污许可证，相关资质均在有效期内……"
+}
+```
+
+### 7.6 考察访谈人员
 - displayType：table
 - 来自：siteSituationList
 - showIndex：`true`  
@@ -236,9 +362,8 @@
 | 尽调人员  | `workerList` | `workerList[]` 取 `userName`，多人用 `、` 拼接 |
 | 尽调日期  | `signDate`   | 原样                                           |
 | 地点      | `address`    | 原样                                           |
-| 主要内容  | `context`    | 原样                                           |
 
-### 7.4 项目基本情况
+### 7.7 项目基本情况
 - displayType：longText
 - 来自：companyBaseInfo
 

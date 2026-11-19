@@ -924,6 +924,33 @@ def module_project_base_info(data):
   <div class="report-grid">{''.join(cells_html)}</div>
 </div>''')
 
+    # 业务来源信息（位于环境与社会风险评估上方）
+    src_list = pbi.get('projectSourceList') or []
+    src_rows = []
+    for s in src_list:
+        src_rows.append({
+            'infoSourceEntity': show(s.get('infoSourceEntity')),
+            'introducerName': show(s.get('introducerName')),
+            'introducerPosition': show(s.get('introducerPosition')),
+            'infoSourceContactMode': show(s.get('infoSourceContactMode')),
+            'recommendTime': show(s.get('recommendTime')),
+            'rgstnTime': show(s.get('rgstnTime')),
+            'admittanceFlag': show(s.get('admittanceFlag')),
+            'sgntrCprtnAgmtFlag': show(s.get('sgntrCprtnAgmtFlag')),
+            'projectSourceRltshp': show(s.get('projectSourceRltshp')),
+        })
+    body.append(render_table('业务来源信息',
+                             [{'key': 'infoSourceEntity', 'label': '信息来源主体(企业/机构名称)'},
+                              {'key': 'introducerName', 'label': '具体介绍人姓名'},
+                              {'key': 'introducerPosition', 'label': '介绍人职务'},
+                              {'key': 'infoSourceContactMode', 'label': '信息来源联系方式'},
+                              {'key': 'recommendTime', 'label': '推荐时间'},
+                              {'key': 'rgstnTime', 'label': '登记时间'},
+                              {'key': 'admittanceFlag', 'label': '是否准入'},
+                              {'key': 'sgntrCprtnAgmtFlag', 'label': '是否签署合作协议'},
+                              {'key': 'projectSourceRltshp', 'label': '项目来源与项目关系'}],
+                             src_rows, show_index=True, empty_text='暂无业务来源信息'))
+
     # 环境与社会风险评估
     env = pbi.get('environmentAndSocialRisk')
     if env:
@@ -938,6 +965,18 @@ def module_project_base_info(data):
         body.append(render_table('环境与社会风险评估',
                                  [{'key': 'indicator', 'label': '指标'}, {'key': 'result', 'label': '结果'}],
                                  env_rows, show_index=False, empty_text='暂无评估信息'))
+
+    # 工商信息（位于环境与社会风险评估下方）
+    ic_rows = [
+        {'indicator': '是否存在欠税', 'result': show(pbi.get('isTaxOverdue'))},
+        {'indicator': '近一年被责令停业整改', 'result': show(pbi.get('isShutdownRectified1Y'))},
+        {'indicator': '未取得印刷许可、环评、排污许可等资质（如适企业需要）', 'result': show(pbi.get('isMissingKeyLicense'))},
+    ]
+    body.append(render_table('工商信息',
+                             [{'key': 'indicator', 'label': '指标'}, {'key': 'result', 'label': '结果'}],
+                             ic_rows, show_index=False, empty_text='暂无工商信息'))
+    if pbi.get('vuzRegInfoDesc'):
+        body.append(render_longtext('工商信息说明', esc(pbi.get('vuzRegInfoDesc'))))
 
     # 现场尽调情况
     site_list = pbi.get('siteSituationList') or []
