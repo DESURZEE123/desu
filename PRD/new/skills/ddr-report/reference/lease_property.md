@@ -11,37 +11,37 @@
 | `$.projectBaseInfo.leaseMethod` | 租赁方式（形态判定辅助，只读不改写） |
 | `$.lshldModel.monitorDevice` | 监控设备（顶栏下拉，如「GPS」） |
 | `$.lshldModel.lshldInfoList[]` | 租赁物明细（汇总列 + 行内 `detail`） |
-| `$.lshldModel.lshldInfoList[].thingName` | 租赁物名称（LSHLD_NAME） |
-| `$.lshldModel.lshldInfoList[].brand` | 品牌 / 品牌名称（BRAND_NAME；列表「品牌」与详情「品牌名称」均取此字段） |
-| `$.lshldModel.lshldInfoList[].brandCode` | 品牌（详情区枚举字段，BRAND_CODE） |
-| `$.lshldModel.lshldInfoList[].model` | 型号（EQP_MODEL_NO） |
-| `$.lshldModel.lshldInfoList[].thingNumber` | 设备数量（EQP_NUM，正整数） |
-| `$.lshldModel.lshldInfoList[].factoryDate` | 出厂日期（新增字段存本地表；YYYY-MM-DD；详情区仅新旧标识为二手设备时展示） |
-| `$.lshldModel.lshldInfoList[].invoiceNo` / `.invoiceDate` | 发票号（INVOC_NO）/ 发票日期（INVOC_DATE，YYYY-MM-DD）；仅纯回租 |
-| `$.lshldModel.lshldInfoList[].isRefMain` | 是否主租赁物（MAIN_LSHLD_FLAG，PUBS0104：0-是，1-否） |
-| `$.lshldModel.lshldInfoList[].isNew` | 新旧标识（NEW_OLD_IDTFR_CD：0-新设备，1-二手设备） |
-| `$.lshldModel.lshldInfoList[].thingType` | 租赁物分类（LSHLD_CLASS_CD，码值 ASTS0135；对象取 `name`） |
-| `$.lshldModel.lshldInfoList[].originalValue` | 设备金额(元) / 原值(元)（EQP_ORI_VAL；**前端字段展示名随资金用途不同而不同**：纯直租/直转回=设备金额(元)，纯回租=原值(元)） |
-| `$.lshldModel.lshldInfoList[].netWorth` | 净值(元)（EQP_NET_VAL；仅纯回租展示） |
-| `$.lshldModel.lshldInfoList[].useAddress` | 使用地点（USAGE_ADDR） |
-| `$.lshldModel.lshldInfoList[].deliveryAddress` | 交货地点（DLVRY_ADDR；纯直租/直转回详情展示，默认值=使用地点；纯回租不输出） |
-| `$.lshldModel.lshldInfoList[].consumerName` | 供应商名称/外贸公司（SUPLR_NAME） |
-| `$.lshldModel.lshldInfoList[].insureBaseAmt` | 保险计算基准金额(元)（INS_CALCN_BASE_AMT） |
-| `$.lshldModel.lshldInfoList[].isForeignTrade` | 外贸交易标识（PUBS0104：0-是，1-否；样例为「是/否」文案） |
+| `$.lshldModel.lshldInfoList[].thingName` | 租赁物名称 |
+| `$.lshldModel.lshldInfoList[].brand` | 品牌 / 品牌名称（列表「品牌」与详情「品牌名称」均取此字段） |
+| `$.lshldModel.lshldInfoList[].brandCode` | 品牌（详情区枚举字段） |
+| `$.lshldModel.lshldInfoList[].model` | 型号 |
+| `$.lshldModel.lshldInfoList[].thingNumber` | 设备数量（正整数） |
+| `$.lshldModel.lshldInfoList[].factoryDate` | 出厂日期（YYYY-MM-DD；详情区仅新旧标识为二手设备时展示） |
+| `$.lshldModel.lshldInfoList[].invoiceNo` / `.invoiceDate` | 发票号 / 发票日期（YYYY-MM-DD）；仅纯回租 |
+| `$.lshldModel.lshldInfoList[].isRefMain` | 是否主租赁物（0-是，1-否） |
+| `$.lshldModel.lshldInfoList[].isNew` | 新旧标识（0-新设备，1-二手设备） |
+| `$.lshldModel.lshldInfoList[].thingType` | 租赁物分类（对象取 `name`） |
+| `$.lshldModel.lshldInfoList[].originalValue` | 设备金额(元) / 原值(元)（**前端字段展示名随资金用途不同而不同**：纯直租/直转回=设备金额(元)，纯回租=原值(元)） |
+| `$.lshldModel.lshldInfoList[].netWorth` | 净值(元)（仅纯回租展示） |
+| `$.lshldModel.lshldInfoList[].useAddress` | 使用地点 |
+| `$.lshldModel.lshldInfoList[].deliveryAddress` | 交货地点（纯直租/直转回详情展示，默认值=使用地点；纯回租不输出） |
+| `$.lshldModel.lshldInfoList[].consumerName` | 供应商名称/外贸公司 |
+| `$.lshldModel.lshldInfoList[].insureBaseAmt` | 保险计算基准金额(元) |
+| `$.lshldModel.lshldInfoList[].isForeignTrade` | 外贸交易标识（0-是，1-否；样例为「是/否」文案） |
 | `$.lshldModel.lshldInfoList[].foreignCurrencyAmt` | 外币金额（仅外贸交易时展示） |
 | `$.lshldModel.lshldInfoList[].exchangeRate` | 汇率（仅外贸交易时展示；保留四位小数） |
-| `$.lshldModel.lshldInfoList[].taxRate` | 税率（TAX_RATE_CD，码值 FINS0046；仅外贸交易时展示） |
-| `$.lshldModel.lshldInfoList[].currency` | 币种（码值 FINS0001；对象取 `name`；仅外贸交易时展示） |
-| `$.lshldModel.lshldInfoList[].originPlace` | 原产地（新增字段存本地表） |
-| `$.lshldModel.lshldInfoList[].printNum` | 印数（新增字段存本地表） |
-| `$.lshldModel.lshldInfoList[].nameplateNo` | 铭牌号（新增字段存本地表） |
-| `$.lshldModel.lshldInfoList[].originalUseAddress` | 原始使用地（新增字段存本地表） |
-| `$.lshldModel.lshldInfoList[].ownershipStatus` | 租赁物权属状态（LSHLD_OWN_CD，码值 ASTS0124） |
-| `$.lshldModel.lshldInfoList[].leaseAssetAssessMethod` | 租赁物评估方式（LSHLD_EVALT_MODE_CD，码值 PUBS0145） |
-| `$.lshldModel.lshldInfoList[].leaseAssetAssessDate` | 租赁物评估日期（RLTD_ASSESS_DATE，YYYY-MM-DD） |
-| `$.lshldModel.lshldInfoList[].assetAssessOrgName` | 资产评估机构名称（RLTD_ASSESS_ORG_NAME） |
-| `$.lshldModel.lshldInfoList[].zdNo` | 租赁物唯一标识码（LUI；保存同时赋值给中登唯一标识码 ZD_NO 并推送核心；纯回租详情展示） |
-| `$.lshldModel.lshldInfoList[].dprctnAmt` | 折价(元)（计算方式 = 原值 - 净值；仅纯回租(B 形态)详情展示；input 无 `dprctnAmt` 字段，由 L1 按 原值-净值 算） |
+| `$.lshldModel.lshldInfoList[].taxRate` | 税率（仅外贸交易时展示） |
+| `$.lshldModel.lshldInfoList[].currency` | 币种（对象取 `name`；仅外贸交易时展示） |
+| `$.lshldModel.lshldInfoList[].originPlace` | 原产地；详情区仅新旧标识为二手设备时展示 |
+| `$.lshldModel.lshldInfoList[].printNum` | 印数；详情区仅新旧标识为二手设备时展示 |
+| `$.lshldModel.lshldInfoList[].nameplateNo` | 铭牌号；详情区仅新旧标识为二手设备时展示 |
+| `$.lshldModel.lshldInfoList[].originalUseAddress` | 原始使用地；详情区仅新旧标识为二手设备时展示 |
+| `$.lshldModel.lshldInfoList[].ownershipStatus` | 租赁物权属状态 |
+| `$.lshldModel.lshldInfoList[].leaseAssetAssessMethod` | 租赁物评估方式 |
+| `$.lshldModel.lshldInfoList[].leaseAssetAssessDate` | 租赁物评估日期（YYYY-MM-DD） |
+| `$.lshldModel.lshldInfoList[].assetAssessOrgName` | 资产评估机构名称 |
+| `$.lshldModel.lshldInfoList[].zdNo` | 租赁物唯一标识码（纯回租详情展示） |
+| `$.lshldModel.lshldInfoList[].accumulatedDepreciation` | 折价(元)（仅纯回租(B 形态)详情展示） |
 | `$.lshldModel.lshldPriceTotal` | 合计行金额（A 分支=设备金额合计，B 分支=原值合计） |
 | `$.lshldModel.netWorthTotal` | 净值合计（表合计行；仅 B 分支合计行使用） |
 | `$.lshldModel.supplierInfoList[]` | 供应商信息列表（providerName / accountNo / invoiceWay / invoiceDays） |
@@ -164,7 +164,7 @@ blocks 为「监控设备 → 租赁物明细 table（含行内 detail，列集�
 | value中字段 | 类型 | 说明 |
 |-------------|------|------|
 | `showIndex` | boolean | 是否展示序号列，租赁物明细 / 供应商信息均传 `true` |
-| `columns` | array | 列定义，`key` 对应 `rows` / `summary` 中的字段；**列 label 与列集按 A / B 形态分支**（如 EQP_ORI_VAL 在 A 分支 label 为「设备金额(元)」、B 分支为「原值(元)」） |
+| columns | array | 列定义，`key` 对应 `rows` / `summary` 中的字段；**列 label 与列集按 A / B 形态分支**（如 `originalValue` 在 A 分支 label 为「设备金额(元)」、B 分支为「原值(元)」） |
 | `columns[].align` | string | `left`（默认）/ `center` / `right` |
 | `columns[].stackSpan` | boolean | 叠行固定列标记（租赁物名称建议传 `true`） |
 | `rows` | array | 数据行；**每行含 `detail` 详情栅格**（合计行除外） |
@@ -179,14 +179,18 @@ blocks 为「监控设备 → 租赁物明细 table（含行内 detail，列集�
 
 - **主数据判空**：`lshldModel` 为 null / 缺失 → **整模块不输出**
 - **先判形态再取字段集**：按数据来源末尾判定表确定 A（纯直租/直转回）或 B（纯回租），列表列集与详情字段集严格二选一，**不得混用**
-- **金额字段展示名随形态变化（易错）**：`EQP_ORI_VAL`（JSON `originalValue`）在 A 分支展示为「**设备金额(元)**」、B 分支展示为「**原值(元)**」；`EQP_NET_VAL`（JSON `netWorth`）「净值(元)」仅 B 分支展示
-- **品牌字段**：列表「品牌」与详情「品牌名称」取 `BRAND_NAME`（JSON `brand`）；详情「品牌」枚举取 `BRAND_CODE`（JSON `brandCode`）
+- **金额字段展示名随形态变化（易错）**：`originalValue` 在 A 分支展示为「**设备金额(元)**」、B 分支展示为「**原值(元)**」；`netWorth` 「净值(元)」仅 B 分支展示
+- **品牌字段**：列表「品牌」与详情「品牌名称」取 `brand`；详情「品牌」枚举取 `brandCode`
 - **`thingType`**：取对象 `name`；`currency` 取对象 `name`
-- **枚举码值**：`isRefMain`（PUBS0104：0-是，1-否）、`isNew`（0-新设备，1-二手设备）、`isForeignTrade`（PUBS0104：0-是，1-否）输出中文文案
+- **枚举码值**：`isRefMain`（0-是，1-否）、`isNew`（0-新设备，1-二手设备）、`isForeignTrade`（0-是，1-否）输出中文文案
 - **出厂日期**：详情区仅 `isNew` = 二手设备时输出；新设备不输出该字段
+- **原产地**：详情区仅 `isNew` = 二手设备时输出；新设备不输出该字段
+- **印数**：详情区仅 `isNew` = 二手设备时输出；新设备不输出该字段
+- **铭牌号**：详情区仅 `isNew` = 二手设备时输出；新设备不输出该字段
+- **原始使用地**：详情区仅 `isNew` = 二手设备时输出；新设备不输出该字段
 - **外贸交易（仅 A 分支详情）**：始终输出「外贸交易标识」；`isForeignTrade` = 外贸交易时才输出 外币金额 / 汇率（保留四位小数）/ 税率 / 币种 四字段；非外贸交易不输出
-- **折价(元)**（仅 B 分支详情）：取 `DPRCTN_AMT`，计算方式 = 原值 - 净值，计算直接带出
-- **租赁物唯一标识码**（仅 B 分支详情）：取 LUI（JSON `zdNo`）
+- **折价(元)**（仅 B 分支详情）：取接口字段 `accumulatedDepreciation`，直接带出 |
+- **租赁物唯一标识码**（仅 B 分支详情）：取 `zdNo`
 - **合计行**：金额列按形态取 `lshldPriceTotal`（A=设备金额，B=原值）/ `netWorthTotal`（B=净值）；其余列 `—`；合计行无 `detail`
 - **详情栅格 `detail`**：每条明细必出，`columns: 5`，分段与字段见 §7.2.A / §7.2.B
 - **供应商信息表**：仅纯直租 / 直转回输出；纯回租整表不输出
@@ -202,9 +206,7 @@ blocks 为「监控设备 → 租赁物明细 table（含行内 detail，列集�
 | 资产评估机构统一社会信用代码 | `assetAssessOrgCustomerNo` **不输出**（详情仅出「资产评估机构名称」← `assetAssessOrgName`） |
 | lshldDesc label | 固定为「租赁物定价说明」 |
 | supplierInfoList | **保留**，仅纯直租 / 直转回（A 形态）输出 |
-| 折价(元) | input 无 `dprctnAmt` 字段，由 L1 计算 = `originalValue - netWorth`；仅 B 形态详情，两值不齐全填「—」 |
-
-**不输出：** `pkRentThing` / `pkRentThingCore` / `brandId` / `consumerCode` / `consumerCrdntlsCode` / `consumerBankAccount` / `providerCode` / `proCrdntlsCode` / `pkAccountCore` 等主键与匹配字段（仅数据匹配）、`initialDetail` / `checkInfo` / `riskInfo`（详情弹窗其它分区）、`totalCost` / `valueNotax` / `valueTax` / `ifCanCheckInvoice` / `ifStickLabel` / `evaltReportFlag` 等不展示字段、`depreciationMonths` / `depreciationYears` / `accumulatedDepreciation`（无折旧月数/折旧年限/累计折旧字段）、交货地点（纯回租分支不展示）、供应商名称/外贸公司（B 分支详情）、「全部展开」「全部收起」「清空租赁物信息」「导入」「导出」「新增租赁物信息」「更新收益」按钮及 收起/编辑/删除/调试/贴标 操作链接（前端控件）、`serviceInformAdress` / `supplierStatusDescription` / `priceCheckNote` / `leasedAssetValuationDesc` / `reasonsAndBenefitsForNewEquipment` 等不展示杂项字段
+| 折价(元) | 取接口字段 `accumulatedDepreciation`；仅 B 形态详情展示 |
 
 
 ## 七、字段映射与 displayType 规则
@@ -224,36 +226,36 @@ blocks 为「监控设备 → 租赁物明细 table（含行内 detail，列集�
 
 **A1 列表列（表头列）：**
 
-| 列 label | key | 存储字段 | 格式化 |
-| -------- | --- | -------- | ------ |
-| 租赁物名称 | `thingName` | LSHLD_NAME | 原样；建议 `stackSpan: true` |
-| 品牌 | `brand` | BRAND_NAME | 原样 |
-| 型号 | `model` | EQP_MODEL_NO | 原样 |
-| 设备数量 | `thingNumber` | EQP_NUM | 原样（正整数） |
-| 出厂日期 | `factoryDate` | 本地表新增字段 | 原样（YYYY-MM-DD） |
-| 是否主租赁物 | `isRefMain` | MAIN_LSHLD_FLAG | 码值 → 中文（0-是，1-否） |
-| 新旧标识 | `isNew` | NEW_OLD_IDTFR_CD | 码值 → 中文（0-新设备，1-二手设备） |
-| **设备金额(元)** | `originalValue` | EQP_ORI_VAL | 千分位（**注意：A 分支展示名为「设备金额(元)」**） |
-| 使用地点 | `useAddress` | USAGE_ADDR | 原样 |
+| 列 label | key | 格式化 |
+| -------- | --- | ------ |
+| 租赁物名称 | `thingName` | 原样；建议 `stackSpan: true` |
+| 品牌 | `brand` | 原样 |
+| 型号 | `model` | 原样 |
+| 设备数量 | `thingNumber` | 原样（正整数） |
+| 出厂日期 | `factoryDate` | 原样（YYYY-MM-DD） |
+| 是否主租赁物 | `isRefMain` | 码值 → 中文（0-是，1-否） |
+| 新旧标识 | `isNew` | 码值 → 中文（0-新设备，1-二手设备） |
+| **设备金额(元)** | `originalValue` | 千分位（**注意：A 分支展示名为「设备金额(元)」**） |
+| 使用地点 | `useAddress` | 原样 |
 
 **A2 行内详情（`detail.columns: 5` · 每条必出），分四段按顺序输出：**
 
 「基本信息」段：
 
-| 顺序 | label | 接口字段 / 存储字段 | 格式化 |
-| :--: | ----- | -------------------- | ------ |
-| 1 | 租赁物名称 | `thingName` / LSHLD_NAME | 原样 |
-| 2 | 品牌名称 | `brand` / BRAND_NAME | 原样 |
-| 3 | 品牌 | `brandCode` / BRAND_CODE | 原样 |
-| 4 | 型号 | `model` / EQP_MODEL_NO | 原样 |
-| 5 | 设备数量 | `thingNumber` / EQP_NUM | 原样 |
-| 6 | 是否主租赁物 | `isRefMain` / MAIN_LSHLD_FLAG | 码值 → 中文 |
-| 7 | 租赁物分类 | `thingType.name` / LSHLD_CLASS_CD | 对象取 `name` |
-| 8 | 使用地点 | `useAddress` / USAGE_ADDR | 原样 |
-| 9 | 交货地点 | `deliveryAddress` / DLVRY_ADDR | 原样（同步核心默认=使用地点） |
-| 10 | **设备金额(元)** | `originalValue` / EQP_ORI_VAL | 千分位 |
-| 11 | 供应商名称/外贸公司 | `consumerName` / SUPLR_NAME | 原样 |
-| 12 | 保险计算基准金额(元) | `insureBaseAmt` / INS_CALCN_BASE_AMT | 千分位 |
+| 顺序 | label | 接口字段 | 格式化 |
+| :--: | ----- | -------- | ------ |
+| 1 | 租赁物名称 | `thingName` | 原样 |
+| 2 | 品牌名称 | `brand` | 原样 |
+| 3 | 品牌 | `brandCode` | 原样 |
+| 4 | 型号 | `model` | 原样 |
+| 5 | 设备数量 | `thingNumber` | 原样 |
+| 6 | 是否主租赁物 | `isRefMain` | 码值 → 中文 |
+| 7 | 租赁物分类 | `thingType.name` | 对象取 `name` |
+| 8 | 使用地点 | `useAddress` | 原样 |
+| 9 | 交货地点 | `deliveryAddress` | 原样（默认=使用地点） |
+| 10 | **设备金额(元)** | `originalValue` | 千分位 |
+| 11 | 供应商名称/外贸公司 | `consumerName` | 原样 |
+| 12 | 保险计算基准金额(元) | `insureBaseAmt` | 千分位 |
 
 「外贸交易」段（外贸交易标识始终输出；后 4 字段仅外贸交易时输出）：
 
@@ -262,8 +264,8 @@ blocks 为「监控设备 → 租赁物明细 table（含行内 detail，列集�
 | 13 | 外贸交易标识 | `isForeignTrade` | 码值 → 中文（0-是，1-否） |
 | 14 | 外币金额 | `foreignCurrencyAmt` | 千分位；仅外贸交易时输出 |
 | 15 | 汇率 | `exchangeRate` | 保留四位小数；仅外贸交易时输出 |
-| 16 | 税率 | `taxRate` | 原样（FINS0046）；仅外贸交易时输出 |
-| 17 | 币种 | `currency.name` | 对象取 `name`（FINS0001）；仅外贸交易时输出 |
+| 16 | 税率 | `taxRate` | 原样；仅外贸交易时输出 |
+| 17 | 币种 | `currency.name` | 对象取 `name`；仅外贸交易时输出 |
 
 「设备新旧情况」段：
 
@@ -271,19 +273,19 @@ blocks 为「监控设备 → 租赁物明细 table（含行内 detail，列集�
 | :--: | ----- | -------- | ------ |
 | 18 | 新旧标识 | `isNew` | 码值 → 中文 |
 | 19 | 出厂日期 | `factoryDate` | 原样（YYYY-MM-DD）；**仅新旧标识为二手设备时输出** |
-| 20 | 原产地 | `originPlace` | 原样 |
-| 21 | 印数 | `printNum` | 原样 |
-| 22 | 铭牌号 | `nameplateNo` | 原样 |
-| 23 | 原始使用地 | `originalUseAddress` | 原样 |
+| 20 | 原产地 | `originPlace` | 原样; **仅新旧标识为二手设备时输出**|
+| 21 | 印数 | `printNum` | 原样; **仅新旧标识为二手设备时输出** |
+| 22 | 铭牌号 | `nameplateNo` | 原样; **仅新旧标识为二手设备时输出** |
+| 23 | 原始使用地 | `originalUseAddress` | 原样; **仅新旧标识为二手设备时输出** |
 
 「租赁物评估」段：
 
-| 顺序 | label | 接口字段 / 存储字段 | 格式化 |
-| :--: | ----- | -------------------- | ------ |
-| 24 | 租赁物权属状态 | `ownershipStatus` / LSHLD_OWN_CD | 原样（ASTS0124） |
-| 25 | 租赁物评估方式 | `leaseAssetAssessMethod` / LSHLD_EVALT_MODE_CD | 原样（PUBS0145） |
-| 26 | 租赁物评估日期 | `leaseAssetAssessDate` / RLTD_ASSESS_DATE | 原样（YYYY-MM-DD） |
-| 27 | 资产评估机构名称 | `assetAssessOrgName` / RLTD_ASSESS_ORG_NAME | 原样 |
+| 顺序 | label | 接口字段 | 格式化 |
+| :--: | ----- | -------- | ------ |
+| 24 | 租赁物权属状态 | `ownershipStatus` | 原样 |
+| 25 | 租赁物评估方式 | `leaseAssetAssessMethod` | 原样 |
+| 26 | 租赁物评估日期 | `leaseAssetAssessDate` | 原样（YYYY-MM-DD） |
+| 27 | 资产评估机构名称 | `assetAssessOrgName` | 原样 |
 
 > A 分支详情**不输出**：净值(元)、折价(元)、租赁物唯一标识码、发票号、发票日期。
 
@@ -291,48 +293,48 @@ blocks 为「监控设备 → 租赁物明细 table（含行内 detail，列集�
 
 **B1 列表列（表头列）：**
 
-| 列 label | key | 存储字段 | 格式化 |
-| -------- | --- | -------- | ------ |
-| 租赁物名称 | `thingName` | LSHLD_NAME | 原样；建议 `stackSpan: true` |
-| 品牌 | `brand` | BRAND_NAME | 原样 |
-| 型号 | `model` | EQP_MODEL_NO | 原样 |
-| 设备数量 | `thingNumber` | EQP_NUM | 原样（正整数） |
-| 出厂日期 | `factoryDate` | 本地表新增字段 | 原样（YYYY-MM-DD） |
-| 发票号 | `invoiceNo` | INVOC_NO | 原样 |
-| 发票日期 | `invoiceDate` | INVOC_DATE | 原样（YYYY-MM-DD） |
-| 是否主租赁物 | `isRefMain` | MAIN_LSHLD_FLAG | 码值 → 中文 |
-| 新旧标识 | `isNew` | NEW_OLD_IDTFR_CD | 码值 → 中文 |
-| **原值(元)** | `originalValue` | EQP_ORI_VAL | 千分位（**注意：B 分支展示名为「原值(元)」**） |
-| **净值(元)** | `netWorth` | EQP_NET_VAL | 千分位 |
-| 使用地点 | `useAddress` | USAGE_ADDR | 原样 |
+| 列 label | key | 格式化 |
+| -------- | --- | ------ |
+| 租赁物名称 | `thingName` | 原样；建议 `stackSpan: true` |
+| 品牌 | `brand` | 原样 |
+| 型号 | `model` | 原样 |
+| 设备数量 | `thingNumber` | 原样（正整数） |
+| 出厂日期 | `factoryDate` | 原样（YYYY-MM-DD） |
+| 发票号 | `invoiceNo` | 原样 |
+| 发票日期 | `invoiceDate` | 原样（YYYY-MM-DD） |
+| 是否主租赁物 | `isRefMain` | 码值 → 中文 |
+| 新旧标识 | `isNew` | 码值 → 中文 |
+| **原值(元)** | `originalValue` | 千分位（**注意：B 分支展示名为「原值(元)」**） |
+| **净值(元)** | `netWorth` | 千分位 |
+| 使用地点 | `useAddress` | 原样 |
 
 **B2 行内详情（`detail.columns: 5` · 每条必出），分三段按顺序输出：**
 
 「基本信息」段：
 
-| 顺序 | label | 接口字段 / 存储字段 | 格式化 |
-| :--: | ----- | -------------------- | ------ |
-| 1 | 租赁物名称 | `thingName` / LSHLD_NAME | 原样 |
-| 2 | 品牌名称 | `brand` / BRAND_NAME | 原样 |
-| 3 | 品牌 | `brandCode` / BRAND_CODE | 原样 |
-| 4 | 型号 | `model` / EQP_MODEL_NO | 原样 |
-| 5 | 设备数量 | `thingNumber` / EQP_NUM | 原样 |
-| 6 | 是否主租赁物 | `isRefMain` / MAIN_LSHLD_FLAG | 码值 → 中文 |
-| 7 | 租赁物分类 | `thingType.name` / LSHLD_CLASS_CD | 对象取 `name` |
-| 8 | 使用地点 | `useAddress` / USAGE_ADDR | 原样 |
-| 9 | 发票号 | `invoiceNo` / INVOC_NO | 原样 |
-| 10 | 发票日期 | `invoiceDate` / INVOC_DATE | 原样（YYYY-MM-DD） |
-| 11 | **原值(元)** | `originalValue` / EQP_ORI_VAL | 千分位 |
-| 12 | **净值(元)** | `netWorth` / EQP_NET_VAL | 千分位 |
-| 13 | **折价(元)** | `dprctnAmt` / DPRCTN_AMT | 千分位；计算直接带出（原值 - 净值） |
-| 14 | 租赁物唯一标识码 | `zdNo` / LUI | 原样（保存同时赋值 ZD_NO 推送核心） |
-| 15 | 保险计算基准金额(元) | `insureBaseAmt` / INS_CALCN_BASE_AMT | 千分位 |
+| 顺序 | label | 接口字段 | 格式化 |
+| :--: | ----- | -------- | ------ |
+| 1 | 租赁物名称 | `thingName` | 原样 |
+| 2 | 品牌名称 | `brand` | 原样 |
+| 3 | 品牌 | `brandCode` | 原样 |
+| 4 | 型号 | `model` | 原样 |
+| 5 | 设备数量 | `thingNumber` | 原样 |
+| 6 | 是否主租赁物 | `isRefMain` | 码值 → 中文 |
+| 7 | 租赁物分类 | `thingType.name` | 对象取 `name` |
+| 8 | 使用地点 | `useAddress` | 原样 |
+| 9 | 发票号 | `invoiceNo` | 原样 |
+| 10 | 发票日期 | `invoiceDate` | 原样（YYYY-MM-DD） |
+| 11 | **原值(元)** | `originalValue` | 千分位 |
+| 12 | **净值(元)** | `netWorth` | 千分位 |
+| 13 | **折价(元)** | `accumulatedDepreciation` | 千分位 |
+| 14 | 租赁物唯一标识码 | `zdNo` | 原样 |
+| 15 | 保险计算基准金额(元) | `insureBaseAmt` | 千分位 |
 
-「设备新旧情况」段：与 A 分支相同（顺序 16～21：新旧标识 / 出厂日期（仅二手设备）/ 原产地 / 印数 / 铭牌号 / 原始使用地）。
+「设备新旧情况」段：与 A 分支相同（顺序 16～21：新旧标识 / 出厂日期（仅二手设备）/ 原产地 （仅二手设备）/ 印数 （仅二手设备）/ 铭牌号（仅二手设备） / 原始使用地（仅二手设备））。
 
 「租赁物评估」段：与 A 分支相同（顺序 22～25：租赁物权属状态 / 租赁物评估方式 / 租赁物评估日期 / 资产评估机构名称）。
 
-> B 分支详情**不输出**：交货地点（B 分支不展示，交货地点=使用地点）、供应商名称/外贸公司、外贸交易段（外贸交易 4 字段虽挂明细数据，但 B 分支详情表未列出，不输出）。
+> B 分支详情**不输出**：交货地点（B 分支不展示）、供应商名称/外贸公司、外贸交易段（外贸交易 4 字段虽挂明细数据，但 B 分支详情表未列出，不输出）。
 
 **合计行 summary（按形态）：**
 
@@ -404,14 +406,14 @@ blocks 为「监控设备 → 租赁物明细 table（含行内 detail，列集�
 | ---- | ---- |
 | 主数据判空 | `lshldModel` null / 缺失 → 整模块不输出 |
 | 形态分支 | 纯直租/直转回（A）：`capitalUse ∈ {购置本次租赁物(直租), 购置本次租赁物(直转回)}`；纯回租（B）：`capitalUse ∈ {购置其他生产设备(回租), 补充流动资金(回租)}`；列表列集与详情字段集严格按 A/B 二选一，不得混用 |
-| 展示名随形态变化 | `EQP_ORI_VAL`：A 分支「设备金额(元)」、B 分支「原值(元)」；净值(元) 仅 B 分支展示 |
+| 展示名随形态变化 | `originalValue`：A 分支「设备金额(元)」、B 分支「原值(元)」；净值(元) 仅 B 分支展示 |
 | 空值占位 | `null` / `""` / 缺失 → 展示值填 `—` |
 | 金额 | 千分位 + 保留 2 位小数（设备金额/原值/净值/折价/市场概估值/剩余风险敞口/保险计算基准金额等） |
 | 汇率 | 保留四位小数 |
 | 年租期 | `leaseYearNo` 数字 →「{n}年」 |
-| 枚举码值 | MAIN_LSHLD_FLAG / NEW_OLD_IDTFR_CD / 外贸交易标识（PUBS0104：0-是，1-否）、税率（FINS0046）等输出中文文案 |
+| 枚举码值 | 是否主租赁物 / 新旧标识 / 外贸交易标识（0-是，1-否）等输出中文文案 |
 | 对象枚举 | `thingType` / `currency` 等为对象时取 `name` |
-| 条件输出 | 出厂日期详情区仅二手设备时输出；外贸交易 4 字段仅外贸交易标识=是时输出（仅 A 分支）；交货地点仅 A 分支输出；折价/租赁物唯一标识码仅 B 分支输出 |
+| 条件输出 | 出厂日期、原产地、印数、铭牌号、原始使用地详情区仅二手设备时输出；外贸交易 4 字段仅外贸交易标识=是时输出（仅 A 分支）；交货地点仅 A 分支输出；折价/租赁物唯一标识码仅 B 分支输出 |
 | 明细表判空 | `lshldInfoList` 为 `null` / `[]`：仍输出 `table` block，走 `emptyText` |
 | 价值预测判空 | `lshldValForecasList` 为 `null` / `[]`：不输出该 block |
 | 说明长文本 | 5 个说明字段为空 / null 不输出对应 `longText` block |
