@@ -10,7 +10,6 @@
 | `$.oldContInfoList[]`             | 对应老合同列表（印续租专用）,仅 `projectType = 印续租` 时输出 |
 | `$.oldContInfoList[].oldContName` | 老合同名称（展示用）,仅 `projectType = 印续租` 时输出         |
 | `$.oldContInfoList[].oldContId`   | 老合同主键（仅匹配，**不输出**）                                  |
-| `$.settleBeLeaseContList`         | 起租前结清合同                                                    |
 | `$.projectSourceList[]`           | 业务来源信息列表                                                  |
 | `$.environmentAndSocialRisk`      | 环境与社会风险评估                                                |
 | `$.isTaxOverdue`                  | 工商信息-是否存在欠税                                             |
@@ -189,7 +188,6 @@
 |   9   | 投保情况                 | `insuranceSituation`    | `direct`     | 原样                                                                        |
 |  10   | 项目经理                 | `managerName`           | `direct`     | 仅姓名，不传工号                                                            |
 |  11   | 项目协办人               | `custHelpName`          | `direct`     | 仅姓名，不传工号                                                            |
-|  12   | 起租前结清合同           | `settleBeLeaseContList` | `direct`     | 取合同名称，多个用 `；` 分隔；空 → `—`                                      |
 |  13   | 租赁物保险               | `leaseInsurance`        | `longText`   | 原样；`fullWidth: true`                                                     |
 
 #### 7.1.1 对应老合同
