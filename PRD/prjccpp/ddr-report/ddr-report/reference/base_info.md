@@ -12,15 +12,15 @@
 | `$.oldContInfoList[].oldContId`   | 老合同主键（仅匹配，**不输出**）                                  |
 | `$.projectSourceList[]`           | 业务来源信息列表                                                  |
 | `$.environmentAndSocialRisk`      | 环境与社会风险评估                                                |
+| `$.siteSituationList`             | 考察访谈人员列表                                                  |
 | `$.isTaxOverdue`                  | 工商信息-是否存在欠税                                             |
 | `$.isShutdownRectified1Y`         | 工商信息-近一年被责令停业整改                                     |
 | `$.isMissingKeyLicense`           | 工商信息-未取得印刷许可、环评、排污许可等资质                     |
 | `$.vuzRegInfoDesc`                | 工商信息说明（长文本）                                            |
 | `$.companyIntro`                  | 企业介绍（长文本）                                                |
 | `$.projectDesc`                   | 项目介绍（长文本）                                                |
+| `$.newEquipReason`                | 新购设备原因（长文本）                                              |
 | `$.negativeInfoAndDesc`           | 负面信息和说明（长文本）                                          |
-| `$.siteSituationList`             | 考察访谈人员列表                                                  |
-| `$.companyBaseInfo`               | 项目基本情况                                                      |
 
 
 
@@ -38,18 +38,18 @@
 | 1    | `baseInfo`                      | （不传 label）       | `group`（首屏字段） |
 | 2    | `projectSourceList`             | `业务来源信息`                         | `table`（圆点小标题保留） |
 | 3    | `environmentAndSocialRisk`      | `环境与社会风险评估`                   | `table`（圆点小标题保留） |
-| 4    | `industrialCommercialInfo`      | `工商信息`                             | `table`（圆点小标题保留） |
-| 5    | `industrialCommercialInfoDesc`  | `工商信息说明`                         | `longText`（圆点小标题保留；恒输出，空填 `—`） |
-| 6    | `companyIntro`                  | `企业介绍`                             | `longText`（恒输出；空填 `—`） |
-| 7    | `projectDesc`                   | `项目介绍`                             | `longText`（恒输出；空填 `—`） |
-| 8    | `negativeInfoAndDesc`           | `负面信息和说明`                       | `longText`（恒输出；空填 `—`） |
-| 9   | `siteSituationList`             | `考察访谈人员`                         | `table`（圆点小标题保留） |
-| 10   | `companyBaseInfo`               | `项目基本情况`                         | `longText`（恒输出；空填 `—`） |
+| 4    | `siteSituationList`             | `考察访谈人员`                         | `table`（圆点小标题保留） |
+| 5    | `industrialCommercialInfo`      | `工商信息`                             | `table`（圆点小标题保留） |
+| 6    | `industrialCommercialInfoDesc`  | `工商信息说明`                         | `longText`（圆点小标题保留；恒输出，空填 `—`） |
+| 7    | `companyIntro`                  | `企业介绍`                             | `longText`（恒输出；空填 `—`） |
+| 8    | `projectDesc`                   | `项目介绍`                             | `longText`（恒输出；空填 `—`） |
+| 9    | `newEquipReason`                | `新购设备原因`                         | `longText`（恒输出；空填 `—`） |
+| 10   | `negativeInfoAndDesc`           | `负面信息和说明`                       | `longText`（恒输出；空填 `—`） |
 
 > 说明：
 > - **`sectionHeading`** 用于大区标题（蓝色横幅样式），独占一行，下方紧跟同区块内容；本模块仅 1 个大区标题「项目基本信息」，覆盖首屏字段 grid 与业务来源信息表格两个子区域。
 > - **`industrialCommercialInfo` / `industrialCommercialInfoDesc`** 为两个独立 block，分别承担工商信息指标表格与说明文字；说明部分**恒输出**——`vuzRegInfoDesc` 为空（`null`/`""`）时填 `—`。
-> - **`companyIntro` / `projectDesc` / `negativeInfoAndDesc` / `companyBaseInfo`** 为长文本 block，**恒输出**——空值时标题保留、内容填 `—`。
+> - **`companyIntro` / `projectDesc` / `negativeInfoAndDesc` / `newEquipReason`** 为长文本 block，**恒输出**——空值时标题保留、内容填 `—`。
 > - **table block** 空数据按 emptyText 占位输出。
 
 > **block 的 JSON 形态（各 displayType 的 `value` schema、示例、字段表）统一见 `reference/block_types.md`**——本文件不再重复。
@@ -66,8 +66,6 @@
   - **对照样例**：  
     - 印续租：`大于500w印续租回租.json` → `projectType=印续租`，展示 `JFL25C01L068143-01`  
     - 胶印机项目：`大于500w胶印机项目回租.json` → `projectType=胶印机项目`，不展示「对应老合同」
-- `合同收益IRR(银票)`：实施方案存在银票投放且 `referenceYield.contIrrBanknote` 有值时，在参考收益率相关字段中展示（若入参携带）
-- `SOFR类型` / `margin`：业务部门 = 航运金融事业部时展示（若入参携带）
 
 **不输出：** 报价信息、参考收益率（通用大单专属）、项目备案情况、现场考察情况（`siteSituation`）、手续情况、尽调情况说明、`oldContId`
 
@@ -87,7 +85,6 @@
 |   1   | 客户名称                 | `customerName`          | `direct`     | 原样                                                                        |
 |   2   | 项目金额(元)             | `projectAmount`         | `direct`     | 千分位 + 2 位小数                                                           |
 |   3   | 项目类型                 | `projectType`           | `direct`     | 原样                                                                        |
-|  3a   | 对应老合同               | `oldContInfoList`       | `direct`     | **条件字段**，见「对应老合同」；仅 `projectType = 印续租` 时输出，插在本行位置 |
 |   4   | 业务信息来源             | `projectSource`         | `direct`     | 原样                                                                        |
 |   5   | 租赁方式                 | `leaseMethod`           | `direct`     | 原样                                                                        |
 |   6   | 资金用途                 | `capitalUse`            | `direct`     | 原样                                                                        |
@@ -96,7 +93,8 @@
 |   9   | 投保情况                 | `insuranceSituation`    | `direct`     | 原样                                                                        |
 |  10   | 项目经理                 | `managerName`           | `direct`     | 仅姓名，不传工号                                                            |
 |  11   | 项目协办人               | `custHelpName`          | `direct`     | 仅姓名，不传工号                                                            |
-|  13   | 租赁物保险               | `leaseInsurance`        | `longText`   | 原样；`fullWidth: true`                                                     |
+|  11a  | 对应老合同               | `oldContInfoList`       | `direct`     | **条件字段**，见「对应老合同」；仅 `projectType = 印续租` 时输出，插在本行位置 |
+|  12   | 租赁物保险               | `leaseInsurance`        | `longText`   | 原样；`fullWidth: true`                                                     |
 
 #### 对应老合同
 - displayType：direct
@@ -199,6 +197,19 @@
 | 5 | 租赁物是否存在环境和社会风险隐患（易燃易爆物、危险化学品、有毒有害物等） | `hiddenRiskResult` |
 | 6 | 评估结论（高、中、低） | `assessResult` |
 
+### 考察访谈人员
+- displayType：table
+- 来自：siteSituationList
+- showIndex：`true`  
+- emptyText：`暂无现场尽调记录`
+
+| 列 label  | key          | 格式化                                         |
+|-----------|--------------|------------------------------------------------|
+| 尽调人员  | `workerList` | `workerList[]` 取 `userName`，多人用 `、` 拼接 |
+| 尽调日期  | `signDate`   | 原样                                           |
+| 地点      | `address`    | 原样                                           |
+
+
 ### 工商信息
 - displayType：table
 - 来自：$（顶层三个开关字段）
@@ -289,6 +300,22 @@
 }
 ```
 
+### 新购设备原因
+- displayType：longText
+- 来自：newEquipReason
+- 空值规则：**恒输出**——`null` / `""` 时标题保留，内容填 `—`
+
+**JSON 示例：**
+
+```json
+{
+  "blockKey": "newEquipReason",
+  "label": "新购设备原因",
+  "displayType": "longText",
+  "value": "新购设备原因"
+}
+```
+
 ### 负面信息和说明
 - displayType：longText
 - 来自：negativeInfoAndDesc
@@ -304,23 +331,6 @@
   "value": "经公开渠道核查，承租人及法定代表人近三年内无重大诉讼、失信被执行等负面信息……"
 }
 ```
-
-### 考察访谈人员
-- displayType：table
-- 来自：siteSituationList
-- showIndex：`true`  
-- emptyText：`暂无现场尽调记录`
-
-| 列 label  | key          | 格式化                                         |
-|-----------|--------------|------------------------------------------------|
-| 尽调人员  | `workerList` | `workerList[]` 取 `userName`，多人用 `、` 拼接 |
-| 尽调日期  | `signDate`   | 原样                                           |
-| 地点      | `address`    | 原样                                           |
-
-### 项目基本情况
-- displayType：longText
-- 来自：companyBaseInfo
-- 空值规则：**恒输出**——`null` / `""` 时标题保留，内容填 `—`
 
 
 ## 空值与格式化规则
