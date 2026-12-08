@@ -9,22 +9,20 @@
 | `$.embodiment` | 模块主数据对象 |
 | `$.embodiment.riskExposure` | 预测风险敞口(元) |
 | `$.embodiment.rate` | 预测风险敞口/设备原值(%) |
-| `$.embodiment.lesseeAggregateRiskExposure` | 承租人累计风险敞口(元) |
-| `$.embodiment.aggregateRiskExposure` | 承租人及关联方累计风险敞口(元) |
 | `$.embodiment.advertisingInfoList[]` | 报价方案列表（投放信息 / 付款条件 / 各类计划） |
 | `$.embodiment.advertisingInfoList[].paymentTermList` | 付款条件及笔数 |
 | `$.embodiment.advertisingInfoList[].rentPlan` | 租金计划表（含汇总 + 明细） |
 | `$.embodiment.advertisingInfoList[].depositPlan` | 保证金计划 |
 | `$.embodiment.advertisingInfoList[].otherPlan` | 其他收支计划 |
-| `$.commonCreditEnhancementMeasure.creditEnhancementMeasureList[]` | 按 `quotName` 匹配的增信措施（优先；**当前 input.json 无此根，跳过**） |
-| `$.embodiment.creditEnhancementMeasureInfo.creditEnhancementMeasureList[]` | 实施方案内嵌增信措施（次选；**当前数据走此路径**） |
-| `$.creditEnhancementMeasure.creditEnhancementMeasureInfo.creditEnhancementMeasureList[]` | 顶层增信措施（兜底；注意中间有 `creditEnhancementMeasureInfo` 一层） |
+| `$.embodiment.advertisingInfoList[].insuranceRuleSetting.ruleSettingDetails[]` | 保险规则设置 |
+| `$.embodiment.advertisingInfoList[].insuranceSubTable.insuranceSubTableDetails[]` | 保险（保费收支明细） |
+| `$.embodiment.creditEnhancementMeasureInfo.creditEnhancementMeasureList[]` | 增信措施列表（**唯一来源，当前数据走此路径**） |
 
 > 多报价时，按 `advertisingInfoList` 接口返回顺序逐条输出；每条报价以其 `quotName` 作为分组标题。
 
 
 # 输出规则
-blocks 为「1个风险敞口汇总 + N×7个报价子块（每条报价重复 7 个 block）」的动态结构（block 数量**不固定**，随报价条数 N 展开），按以下顺序：
+blocks 为「1个风险敞口汇总 + N×9个报价子块（每条报价重复 9 个 block）」的动态结构（block 数量**不固定**，随报价条数 N 展开），按以下顺序：
 
 > ⚠️ **权威来源**：下表只是 **block 级概览**（blockKey / label / displayType，`{i}` 为报价下标）。block 数量随报价条数动态展开，每个 block 具体输出哪些字段、取值路径、格式化、空值与判空规则，**一律以「字段映射与 displayType 规则」为准**；本表与该节不一致时以该节为准。
 
@@ -38,13 +36,16 @@ blocks 为「1个风险敞口汇总 + N×7个报价子块（每条报价重复 7
 | 6 | `rentPlanDetail_{i}` | （不传 label，紧接上块） | `table` |
 | 7 | `depositPlan_{i}` | `保证金计划` | `table` |
 | 8 | `otherPlan_{i}` | `其他收支计划` | `table` |
-| 9 | `creditEnhancement_{i}` | `增信措施` | `measureList` |
+| 9 | `insuranceRuleSetting_{i}` | `保险规则设置` | `table` |
+| 10 | `insuranceSubTable_{i}` | `保险` | `table` |
+| 11 | `creditEnhancement_{i}` | `增信措施` | `measureList` |
 
-- `{i}` 为报价在 `advertisingInfoList` 中的下标（从 0 起）；多报价时按列表顺序完整重复 2～9
+- `{i}` 为报价在 `advertisingInfoList` 中的下标（从 0 起）；多报价时按列表顺序完整重复 2～11
 - `advertisingInfoList` 为 `null` / `[]`：仍输出风险敞口汇总（有值则展示，无值 `—`）；不输出报价子块，可追加 `empty` block，`emptyText: 暂无关联报价`
 - 单表为空：该表走对应 `emptyText`，其余块正常输出
+- 保险规则设置 / 保险列表为空：仍输出对应 table，`emptyText` 分别为 `暂无保险规则设置` / `暂无保险`
 - 增信措施列表为空：仍输出 `measureList`，`emptyText: 暂无增信措施`
-- 租金 / 保证金 / 其他收支在 PDF 中**按顺序全部展开**，不模拟 Tab、不折叠
+- 租金 / 保证金 / 其他收支 / 保险规则设置 / 保险在 PDF 中**按顺序全部展开**，不模拟 Tab、不折叠
 
 > **block 的 JSON 形态（各 displayType 的 `value` schema、示例、字段表）统一见 `reference/block_types.md`**——本文件不再重复。
 > 下方「字段解析要求」与「字段映射」只定义**本模块输出哪些 block、每个 block 取哪些字段、怎么格式化、怎么判空**；某种 displayType 的 `value` 具体长什么样，一律查 block_types.md。
@@ -52,26 +53,25 @@ blocks 为「1个风险敞口汇总 + N×7个报价子块（每条报价重复 7
 # 字段解析要求
 
 - **`{i}` 下标**：为报价在 `advertisingInfoList` 中的下标（从 0 起）；多报价按接口顺序完整重复报价子块，每条报价的子块完整输出后再进入下一条
-- **增信措施取值（按优先级，命中第一个非空即用）**：
-  1. `commonCreditEnhancementMeasure.creditEnhancementMeasureList` 中 `quotName` 与当前报价一致的项 → 其内层 `creditEnhancementMeasureList`（**当前 input.json 无 `commonCreditEnhancementMeasure` 根，此级跳过**）
-  2. `embodiment.creditEnhancementMeasureInfo.creditEnhancementMeasureList`（**当前数据走此级**，与 credit_enhancement 模块同源）
-  3. `creditEnhancementMeasure.creditEnhancementMeasureInfo.creditEnhancementMeasureList`（兜底，注意中间有 `creditEnhancementMeasureInfo` 一层）
-  > **`quotName` 匹配规则**：仅当增信措施项**自带** `quotName` 字段时才按当前报价过滤；当前数据的措施项**无 `quotName` 字段**，此时**不过滤、整列表直接用**（不要因匹配不到而输出空）。
-- **`guaranteeTone` 映射（按 `guaranteeMethod.code` / 文案）**：
+- **`guaranteeTone` 映射（按 `guaranteeMethod.code` / 文案，共 7 种）**：
 
 | 担保方式 | code | `guaranteeTone` | 标签色（L2） |
 | -------- | :--: | --------------- | ------------ |
 | 保证担保 | 1 | `guarantee` | 橙 `#FF7D00` |
 | 抵押担保 | 3 | `mortgage` | 蓝 `#3491FA` |
 | 质押担保 | 5 | `pledge` | 浅橙 `#FF9A2E` |
+| 厂商回购 | 9 | `vendorBuyback` | 绿 `#00B42A` |
+| 经销商回购 | 10 | `dealerBuyback` | 品红 `#F53F3F` |
+| 其他主体回购 | 13 | `otherBuyback` | 粉 `#F76965` |
+| 差额补足 | 15 | `shortfall` | 紫 `#722ED1` |
 | 其他 / 未知 | — | `default` | 灰 `#86909C` |
 
-  > 有 `desc` 无 `code` 时按文案包含「保证 / 抵押 / 质押」匹配；均无法匹配则 `default`。
-- **抵押 / 质押 `attrs`**：仅担保方式为抵押担保或质押担保时输出（保证担保不传）
+  > 有 `desc` 无 `code` 时按文案精确匹配「保证担保 / 抵押担保 / 质押担保 / 厂商回购 / 经销商回购 / 其他主体回购 / 差额补足」；均无法匹配则 `default`。
+- **抵押 / 质押 `attrs`**：仅担保方式为抵押担保或质押担保时输出（保证担保 / 各回购 / 差额补足均不传）
 - **`collateral`**：仅 `collateralList` 非空时输出；结构复用 table Schema（L2 在卡片内渲染；列数 > 8 自动叠行）；全部列左对齐
 - **`quoteTitle`**：用 `sectionHeading`（蓝竖条，报价名称标签），**不要**用空 `group`（圆点标题）
 
-**不输出：** 保险规则 / 保险、单瓦融资额、支付方式 / 备注（环卫专属）、知识图谱入口、关联报价 / 取消关联 / 编辑 / 保存 / 付款条件选择等前端控件
+**不输出：** 单瓦融资额、支付方式 / 备注（环卫专属）、知识图谱入口、关联报价 / 取消关联 / 编辑 / 保存 / 付款条件选择等前端控件
 
 
 ## 字段映射与 displayType 规则
@@ -85,8 +85,6 @@ blocks 为「1个风险敞口汇总 + N×7个报价子块（每条报价重复 7
 |:----:|-------|-----|-------------|--------|
 | 1 | 预测风险敞口(元) | `riskExposure` | `direct` | 千分位 + 2 位小数 |
 | 2 | 预测风险敞口/设备原值(%) | `rate` | `direct` | 原样；纯数字保留接口精度（如 `24.5000`） |
-| 3 | 承租人累计风险敞口(元) | `lesseeAggregateRiskExposure` | `direct` | 千分位 + 2 位小数 |
-| 4 | 承租人及关联方累计风险敞口(元) | `aggregateRiskExposure` | `direct` | 千分位 + 2 位小数 |
 
 ### 报价方案标题（sectionHeading）
 
