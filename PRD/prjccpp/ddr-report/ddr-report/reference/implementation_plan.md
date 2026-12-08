@@ -188,6 +188,43 @@ blocks 为「1个风险敞口汇总 + N×9个报价子块（每条报价重复 9
 | 3 | 还款日期 | `planDate` | 原样 |
 | 4 | 金额(元) | `amount` | 千分位 + 2 位小数；空可回退 `leaseCash` |
 
+### 保险规则设置（table）
+
+- 来自：`advertisingInfoList[i].insuranceRuleSetting.ruleSettingDetails`
+- blockKey：`insuranceRuleSetting_{i}`；label：`保险规则设置`
+- showIndex：`true`（含「序号」列）；emptyText：`暂无保险规则设置`
+
+| 顺序 | 列 label | key | 格式化 |
+|:----:|----------|-----|--------|
+| 1 | 保险险种 | `insuranceName` | 原样 |
+| 2 | 保险公司 | `customerName` | 原样 |
+| 3 | 支付类型 | `paymentType` | 原样 |
+| 4 | 支付方式 | `paymentMethod` | 原样 |
+
+> `typeOfInsurance`（险种码）、`pkCustomer`（保险公司主键）仅用于内部匹配，不输出。
+
+### 保险（table）
+
+- 来自：`advertisingInfoList[i].insuranceSubTable.insuranceSubTableDetails`
+- blockKey：`insuranceSubTable_{i}`；label：`保险`
+- showIndex：`false`；emptyText：`暂无保险`；金额列 `align: "right"`
+
+| 顺序 | 列 label | key | 格式化 |
+|:----:|----------|-----|--------|
+| 1 | 保险险种 | `typeOfInsurance` | 原样 |
+| 2 | 保险公司 | `customerName` | 原样 |
+| 3 | 收支类型 | `type` | 原样 |
+| 4 | 交易日期 | `tradeDate` | 原样 |
+| 5 | 购买到期日期 | `tradeDateEnd` | 原样 |
+| 6 | 购买期限(月) | `payTimes` | 原样 |
+| 7 | 保险费金额(元) | `premiumAmount` | 千分位 + 2 位小数 |
+| 8 | 不含税金额(元) | `noTaxAmount` | 千分位 + 2 位小数 |
+| 9 | 税额(元) | `tax` | 千分位 + 2 位小数 |
+| 10 | 税率(%) | `taxRate` | 原样（如 `6%`） |
+| 11 | 租赁物名称 | `rentThing` | 原样 |
+
+> `pkRentThing` / `eventCode` / `assetCode` 仅用于内部匹配，不输出。
+
 ### 增信措施（measureList · 卡片列表）
 
 「增信措施」卡片样式：每条措施一张卡，含担保方式色标、客户身份行；抵押/质押额外展开属性行 + 担保物明细表。
@@ -245,7 +282,7 @@ blocks 为「1个风险敞口汇总 + N×9个报价子块（每条报价重复 9
 
 | 规则 | 说明 |
 | ---- | ---- |
-| 主数据判空 | `advertisingInfoList` `null` / `[]`：仍输出风险敞口汇总，不输出报价子块，可追加 `empty` block（`暂无关联报价`）；增信措施为空仍输出 `measureList`（`暂无增信措施`） |
+| 主数据判空 | `advertisingInfoList` `null` / `[]`：仍输出风险敞口汇总，不输出报价子块，可追加 `empty` block（`暂无关联报价`）；保险规则设置 / 保险为空仍输出对应 table（`暂无保险规则设置` / `暂无保险`）；增信措施为空仍输出 `measureList`（`暂无增信措施`） |
 | 空值占位 | `null` / `""` / 缺失 → 展示值填 `—` |
 | 金额 | 千分位 + 保留 2 位小数，如 `10,000.00` |
 | 比率 / 收益率 | 接口已为百分比文案则原样；纯数字不做额外精度改写（如 `10.8263`、`24.5000`） |
@@ -254,5 +291,5 @@ blocks 为「1个风险敞口汇总 + N×9个报价子块（每条报价重复 9
 | 列表顺序 | 按接口返回顺序输出，不重排 |
 | 多报价 | 严格按 `advertisingInfoList` 顺序展开；每条报价的子块完整输出后再进入下一条 |
 | 输出物 | 仅输出 JSON，**不包含 HTML 标签**；字段名使用中文 `label`，接口英文字段名仅用于取值匹配 |
-| blocks 顺序 | 严格按输出规则表排列；租金/保证金/其他收支全部展开不折叠；不输出关联报价、编辑、知识图谱等前端控件 |
+| blocks 顺序 | 严格按输出规则表排列；租金/保证金/其他收支/保险规则设置/保险全部展开不折叠；不输出关联报价、编辑、知识图谱等前端控件 |
 | 宽表 | 不拆 block；列数 > 8 时由 L2 叠行处理（含卡片内担保物表） |
