@@ -11,39 +11,6 @@
 | `$.projectBaseInfo.leaseMethod` | 租赁方式（形态判定辅助，只读不改写） |
 | `$.lshldModel.monitorDevice` | 监控设备（顶栏下拉，如「GPS」） |
 | `$.lshldModel.lshldInfoList[]` | 租赁物明细（汇总列 + 行内 `detail`） |
-| `$.lshldModel.lshldInfoList[].thingName` | 租赁物名称 |
-| `$.lshldModel.lshldInfoList[].brand` | 品牌 / 品牌名称（BRAND_NAME；列表「品牌」与详情「品牌名称」均取此字段。**实测可能为 null**，此时列表「品牌」回退取 `brandCode`） |
-| `$.lshldModel.lshldInfoList[].brandCode` | 品牌（详情区枚举字段，BRAND_CODE；**实测部分单子品牌名落在此字段**，列表「品牌」在 `brand` 为空时回退取此） |
-| `$.lshldModel.lshldInfoList[].model` | 型号 |
-| `$.lshldModel.lshldInfoList[].thingNumber` | 设备数量 |
-| `$.lshldModel.lshldInfoList[].factoryDate` | 出厂日期（新增字段存本地表；YYYY-MM-DD；详情区仅新旧标识为二手设备时展示） |
-| `$.lshldModel.lshldInfoList[].invoiceNo` / `.invoiceDate` | 发票号 / 发票日期（YYYY-MM-DD）；仅纯回租 |
-| `$.lshldModel.lshldInfoList[].isRefMain` | 是否主租赁物（PUBS0104：0-是，1-否；样例为「是/否」文案） |
-| `$.lshldModel.lshldInfoList[].isNew` | 新旧标识 |
-| `$.lshldModel.lshldInfoList[].thingType` | 租赁物分类 |
-| `$.lshldModel.lshldInfoList[].originalValue` | 设备金额(元) / 原值(元)（**前端字段展示名随资金用途不同而不同**：纯直租/直转回=设备金额(元)，纯回租=原值(元)） |
-| `$.lshldModel.lshldInfoList[].netWorth` | 净值(元)（仅纯回租展示） |
-| `$.lshldModel.lshldInfoList[].useAddress` | 使用地点 |
-| `$.lshldModel.lshldInfoList[].deliveryAddress` | 交货地点（纯直租/直转回详情展示，默认值=使用地点；纯回租不输出） |
-| `$.lshldModel.lshldInfoList[].consumerName` | 供应商名称/外贸公司 |
-| `$.lshldModel.lshldInfoList[].insureBaseAmt` | 保险计算基准金额(元) |
-| `$.lshldModel.lshldInfoList[].isForeignTrade` | 外贸交易标识（PUBS0104：0-是，1-否；样例为「是/否」文案） |
-| `$.lshldModel.lshldInfoList[].foreignCurrencyAmt` | 外币金额（仅外贸交易时展示） |
-| `$.lshldModel.lshldInfoList[].exchangeRate` | 汇率（仅外贸交易时展示；保留四位小数） |
-| `$.lshldModel.lshldInfoList[].taxRate` | 税率（仅外贸交易时展示） |
-| `$.lshldModel.lshldInfoList[].currency` | 币种（仅外贸交易时展示） |
-| `$.lshldModel.lshldInfoList[].originPlace` | 原产地 |
-| `$.lshldModel.lshldInfoList[].printNum` | 印数 |
-| `$.lshldModel.lshldInfoList[].nameplateNo` | 铭牌号 |
-| `$.lshldModel.lshldInfoList[].originalUseAddress` | 原始使用地 |
-| `$.lshldModel.lshldInfoList[].ownershipStatus` | 租赁物权属状态 |
-| `$.lshldModel.lshldInfoList[].leaseAssetAssessMethod` | 租赁物评估方式|
-| `$.lshldModel.lshldInfoList[].leaseAssetAssessDate` | 租赁物评估日期（YYYY-MM-DD） |
-| `$.lshldModel.lshldInfoList[].assetAssessOrgName` | 资产评估机构名称 |
-| `$.lshldModel.lshldInfoList[].zdNo` | 租赁物唯一标识码（纯回租详情展示） |
-| `$.lshldModel.lshldInfoList[].accumulateDepreciation` | 折价(元)（仅纯回租(B 形态)详情展示） |
-| `$.lshldModel.lshldPriceTotal` | 合计行金额（A 分支=设备金额合计，B 分支=原值合计） |
-| `$.lshldModel.netWorthTotal` | 净值合计（表合计行；仅 B 分支合计行使用） |
 | `$.lshldModel.supplierInfoList[]` | 供应商信息列表（providerName / accountNo / invoiceWay / invoiceDays） |
 | `$.lshldModel.lshldValForecasList[]` | 价值预测列表（leaseYearNo / marketForecast / remRiskExpo） |
 | `$.lshldModel.lshldUsageDesc` | 租赁物使用情况说明（仅纯回租(B 形态)详情展示） |
