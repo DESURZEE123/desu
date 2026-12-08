@@ -10,7 +10,6 @@
 |-----------|------|
 | `$.cppRevenueAnalysis` | 模块主数据对象（null / 缺失时整模块不输出） |
 | `$.cppRevenueAnalysis.subjectInfoList[]` | 主体列表（subjectName / customerRole / customerNo） |
-| `$.cppRevenueAnalysis.associateQuotFlag` | 关联报价标识（前端徽标「已关联/未关联」；PDF 不输出） |
 | **资产规模** `$.cppRevenueAnalysis.assetSize` | |
 | `$.cppRevenueAnalysis.assetSize.factoryList[]` | 厂房情况 |
 | `$.cppRevenueAnalysis.assetSize.factoryDesc` | 厂房情况说明 |
@@ -94,7 +93,7 @@ blocks 为「主体列表 → 资产规模 → 生产经营分析 → 流水核�
 | 流水核验底部汇总 | 由 L1 加总：底部 1 行「流水及承兑合计(万)(剔除关联交易)」= 各月 `bankInflowAmt` + `bankAcptcAmt` 求和 |
 | 还款能力分析 | **不输出**该大区（`cppRevenueAnalysis` 无对应字段） |
 
-**不输出：** `customerNo` / `pkFactoryInfo` / `pkBaseInfo` / `pkEquipment` / `pkInventorySituation` / `pkProductionSituation` / `pkRevenueAnalysis` / `pkElectricFee` / `pkFlowVerification` / `pkCashFlowCalc` / `pkCashFlowRemark` 等主键、`creditCode` / `siIncomeVerifiUnit` / `siIncomeVerifiRemark`（主体列表内部字段）、`sortCustomer`（前五大客户排序字段）、`startYear` / `endYear` / `serialNumber`（仅用于动态列排序）、`bankInflowAmtFromJz` / `bankOutflowAmtFromJz`（仅用于 highlight 判断，不单独成列）、`associateQuotFlag`（前端徽标，PDF 不输出）、旧版 `revenueAnalysis` 整棵子树（含旧主营产品/下游客户/旧流水核验 6 行/还款能力分析，新版已下线）、「筛选主体」「新增主体」「引入全部经营数据」「信息已完善」badge 等前端控件
+**不输出：** `customerNo` / `pkFactoryInfo` / `pkBaseInfo` / `pkEquipment` / `pkInventorySituation` / `pkProductionSituation` / `pkRevenueAnalysis` / `pkElectricFee` / `pkFlowVerification` / `pkCashFlowCalc` / `pkCashFlowRemark` 等主键、`creditCode` / `siIncomeVerifiUnit` / `siIncomeVerifiRemark`（主体列表内部字段）、`sortCustomer`（前五大客户排序字段）、`startYear` / `endYear` / `serialNumber`（仅用于动态列排序）、`bankInflowAmtFromJz` / `bankOutflowAmtFromJz`（仅用于 highlight 判断，不单独成列）、旧版 `revenueAnalysis` 整棵子树（含旧主营产品/下游客户/旧流水核验 6 行/还款能力分析，新版已下线）、「筛选主体」「新增主体」「引入全部经营数据」「信息已完善」badge 等前端控件
 
 
 ## 字段映射
