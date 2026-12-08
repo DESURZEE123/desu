@@ -40,18 +40,22 @@ blocks 为「增信措施大区 + 条件输出的担保人 / 担保企业详情�
 - **主数据判空**：`creditEnhancementMeasure` 为 null / 缺失 → **整模块不输出**
 - **担保措施取数**：取 `creditEnhancementMeasureInfo.creditEnhancementMeasureList`，**不以报价过滤**
 - **`guaranteeMethod`**：取对象 `desc`；已是字符串则原样
-- **`guaranteeTone` 映射（按 `guaranteeMethod.code` / 文案）**：
+- **`guaranteeTone` 映射（按 `guaranteeMethod.code` / 文案，共 7 种）**：
 
 | 担保方式 | code | `guaranteeTone` | 标签色（L2） |
 | -------- | :--: | --------------- | ------------ |
 | 保证担保 | 1 | `guarantee` | 橙 `#FF7D00` |
 | 抵押担保 | 3 | `mortgage` | 蓝 `#3491FA` |
 | 质押担保 | 5 | `pledge` | 浅橙 `#FF9A2E` |
+| 厂商回购 | 9 | `vendorBuyback` | 绿 `#00B42A` |
+| 经销商回购 | 10 | `dealerBuyback` | 品红 `#F53F3F` |
+| 其他主体回购 | 13 | `otherBuyback` | 粉 `#F76965` |
+| 差额补足 | 15 | `shortfall` | 紫 `#722ED1` |
 | 其他 / 未知 | — | `default` | 灰 `#86909C` |
 
-  > 有 `desc` 无 `code` 时按文案包含「保证 / 抵押 / 质押」匹配；均无法匹配则 `default`。
+  > 有 `desc` 无 `code` 时按文案精确匹配「保证担保 / 抵押担保 / 质押担保 / 厂商回购 / 经销商回购 / 其他主体回购 / 差额补足」；均无法匹配则 `default`。
 - **`relationship`**：为空时 measureList 卡片不传该字段（不渲染绿色关系 tag）
-- **抵押 / 质押 `attrs`**：仅当 `guaranteeTone` 为 `mortgage` / `pledge` 时输出；保证担保不传
+- **抵押 / 质押 `attrs`**：仅当 `guaranteeTone` 为 `mortgage` / `pledge` 时输出；保证担保 / 各回购 / 差额补足均不传
 - **`collateral`**：仅 `collateralList` 非空时输出；结构复用 table Schema（L2 在卡片内渲染；列数 > 8 自动叠行）；全部列左对齐
 - **司法标签**：`caseNum <= 0` 不展示卡片；先高风险后普通
 - **说明类长文本**：为空不输出该 `longText` block
@@ -81,7 +85,7 @@ blocks 为「增信措施大区 + 条件输出的担保人 / 担保企业详情�
 
 #### 抵押 / 质押属性行（`attrs`）
 
-仅当担保方式为**抵押担保**或**质押担保**（`guaranteeTone` 为 `mortgage` / `pledge`）时输出；保证担保不传：
+仅当担保方式为**抵押担保**或**质押担保**（`guaranteeTone` 为 `mortgage` / `pledge`）时输出；保证担保 / 厂商回购 / 经销商回购 / 其他主体回购 / 差额补足均不传：
 
 | 列 label | key | 格式化 |
 | -------- | --- | ------ |
